@@ -1,0 +1,15 @@
+[
+    {
+        "id": 1,
+        "date_time": "16-08-2026 17:00:20",
+        "transaction_type": "PAYMENT",
+        "amount": 5000.0,
+        "old_balance": 20000.0,
+        "new_balance": 15000.0,
+        "device_change": "No",
+        "location_change": "No",
+        "risk_score": 3.0,
+        "risk_level": "Low Risk",
+        "prediction": "Legitimate"
+    }
+]

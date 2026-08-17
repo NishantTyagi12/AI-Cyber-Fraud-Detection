@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Fraud Detection</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e3a8a,
+                    #312e81
+            );
+
+            padding: 30px;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.10);
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #dbeafe;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: white;
+            background: #2563eb;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .card {
+            background: white;
+            color: #111827;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .card h2 {
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+        .field input,
+        .field select {
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #2563eb;
+            box-shadow:
+                    0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .section-title {
+            grid-column: 1 / -1;
+
+            margin-top: 10px;
+            margin-bottom: -5px;
+
+            color: #1d4ed8;
+            font-size: 18px;
+        }
+
+        .button-area {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        button {
+            border: none;
+            background: linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+            );
+
+            color: white;
+            padding: 15px 45px;
+            border-radius: 10px;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                    0 8px 20px rgba(37,99,235,0.35);
+        }
+
+        .error {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+
+            background: #fee2e2;
+            color: #991b1b;
+
+            font-weight: bold;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .legitimate {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .fraud {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .result h2 {
+            margin-bottom: 10px;
+        }
+
+        .risk {
+            margin-top: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eff6ff;
+            color: #1e40af;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full,
+            .section-title {
+                grid-column: auto;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            🛡️ AI Cyber Fraud Detection
+        </h1>
+
+        <p>
+            Analyze a transaction using the
+            Machine Learning model.
+        </p>
+
+        <a
+                href="{{ url_for('dashboard') }}"
+                class="back"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CARD -->
+
+    <div class="card">
+
+        <h2>
+            Transaction Fraud Detection
+        </h2>
+
+        <p class="subtitle">
+            Enter all transaction details below.
+            The AI model will analyze the transaction.
+        </p>
+
+
+        <!-- ERROR -->
+
+        {% if error %}
+
+        <div class="error">
+            ⚠️ {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <!-- FORM -->
+
+        <form
+                method="POST"
+                action="{{ url_for('fraud_detection') }}"
+        >
+
+            <div class="grid">
+
+                <!-- TRANSACTION TYPE -->
+
+                <div class="section-title">
+                    💳 Transaction Information
+                </div>
+
+                <div class="field">
+
+                    <label>
+                        Transaction Type
+                    </label>
+
+                    <select
+                            name="transaction_type"
+                    >
+
+                        <option
+                                value="PAYMENT"
+                                {% if form_data.transaction_type == "PAYMENT" %}
+                        selected
+                        {% endif %}
+                        >
+                        PAYMENT
+                        </option>
+
+                        <option
+                                value="TRANSFER"
+                                {% if form_data.transaction_type == "TRANSFER" %}
+                        selected
+                        {% endif %}
+                        >
+                        TRANSFER
+                        </option>
+
+                        <option
+                                value="CASH OUT"
+                                {% if form_data.transaction_type == "CASH OUT" %}
+                        selected
+                        {% endif %}
+                        >
+                        CASH OUT
+                        </option>
+
+                        <option
+                                value="DEBIT"
+                                {% if form_data.transaction_type == "DEBIT" %}
+                        selected
+                        {% endif %}
+                        >
+                        DEBIT
+                        </option>
+
+                        <option
+                                value="CASH IN"
+                                {% if form_data.transaction_type == "CASH IN" %}
+                        selected
+                        {% endif %}
+                        >
+                        CASH IN
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="field">
+
+                    <label>
+                        1. Transaction Amount
+                    </label>
+
+                    <input
+                            type="number"
+                            name="amount"
+                            step="0.01"
+                            min="0"
+                            placeholder="Example: 5000"
+                            value="{{ form_data.amount }}"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="field">
+
+                    <label>
+                        2. Old Balance
+                    </label>
+
+                    <input
+                            type="number"
+                            name="old_balance"
+                            step="0.01"
+                            min="0"
+                            placeholder="Example: 10000"
+                            value="{{ form_data.old_balance }}"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="field">
+
+                    <label>
+                        3. New Balance
+                    </label>
+
+                    <input
+                            type="number"
+                            name="new_balance"
+                            step="0.01"
+                            min="0"
+                            placeholder="Example: 5000"
+                            value="{{ form_data.new_balance }}"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- FEATURE 4 -->
+
+                <div class="field">
+
+                    <label>
+                        4. Device Change
+                    </label>
+
+                    <select name="device_change">
+
+                        <option
+                                value="0"
+                                {% if form_data.device_change == "0" %}
+                        selected
+                        {% endif %}
+                        >
+                        0 - No
+                        </option>
+
+                        <option
+                                value="1"
+                                {% if form_data.device_change == "1" %}
+                        selected
+                        {% endif %}
+                        >
+                        1 - Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- FEATURE 5 -->
+
+                <div class="field">
+
+                    <label>
+                        5. Location Change
+                    </label>
+
+                    <select name="location_change">
+
+                        <option
+                                value="0"
+                                {% if form_data.location_change == "0" %}
+                        selected
+                        {% endif %}
+                        >
+                        0 - No
+                        </option>
+
+                        <option
+                                value="1"
+                                {% if form_data.location_change == "1" %}
+                        selected
+                        {% endif %}
+                        >
+                        1 - Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- FEATURE 6 -->
+
+                <div class="field">
+
+                    <label>
+                        6. Transaction Hour
+                    </label>
+
+                    <input
+                            type="number"
+                            name="transaction_hour"
+                            min="0"
+                            max="23"
+                            placeholder="0 - 23"
+                            value="{{ form_data.transaction_hour }}"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- FEATURE 7 -->
+
+                <div class="field">
+
+                    <label>
+                        7. Transaction Frequency
+                    </label>
+
+                    <input
+                            type="number"
+                            name="transaction_frequency"
+                            min="0"
+                            step="1"
+                            placeholder="Example: 8"
+                            value="{{ form_data.transaction_frequency }}"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- FEATURE 8 -->
+
+                <div class="field">
+
+                    <label>
+                        8. Average Transaction Amount
+                    </label>
+
+                    <input
+                            type="number"
+                            name="avg_transaction_amount"
+                            min="0"
+                            step="0.01"
+                            placeholder="Example: 3500"
+                            value="{{ form_data.avg_transaction_amount }}"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- FEATURE 9 -->
+
+                <div class="field">
+
+                    <label>
+                        9. Account Age (Days)
+                    </label>
+
+                    <input
+                            type="number"
+                            name="account_age_days"
+                            min="0"
+                            step="1"
+                            placeholder="Example: 365"
+                            value="{{ form_data.account_age_days }}"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- FEATURE 10 -->
+
+                <div class="field">
+
+                    <label>
+                        10. Failed Attempts
+                    </label>
+
+                    <input
+                            type="number"
+                            name="failed_attempts"
+                            min="0"
+                            step="1"
+                            placeholder="Example: 2"
+                            value="{{ form_data.failed_attempts }}"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- FEATURE 11 -->
+
+                <div class="field">
+
+                    <label>
+                        11. Previous Fraud Count
+                    </label>
+
+                    <input
+                            type="number"
+                            name="previous_fraud_count"
+                            min="0"
+                            step="1"
+                            placeholder="Example: 0"
+                            value="{{ form_data.previous_fraud_count }}"
+                            required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <div class="button-area">
+
+                <button type="submit">
+                    🔍 Detect Fraud
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- RESULT -->
+
+        {% if result %}
+
+        {% if "Fraudulent" in result %}
+
+        <div class="result fraud">
+
+            <h2>
+                🚨 {{ result }}
+            </h2>
+
+            <p>
+                The AI model has detected
+                suspicious transaction behavior.
+            </p>
+
+            <div class="risk">
+                Risk Score: {{ risk_score }}%
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="result legitimate">
+
+            <h2>
+                ✅ {{ result }}
+            </h2>
+
+            <p>
+                The AI model did not detect
+                suspicious behavior.
+            </p>
+
+            <div class="risk">
+                Risk Score: {{ risk_score }}%
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% endif %}
+
+
+        <div class="info">
+
+            <strong>AI Analysis:</strong>
+
+            The system analyzes 11 transaction-related
+            features to determine whether the transaction
+            is potentially fraudulent.
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

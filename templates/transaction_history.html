@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction History</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background: linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e3a8a,
+                    #312e81
+            );
+
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.10);
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            color: white;
+
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #dbeafe;
+        }
+
+        .buttons {
+            margin-top: 18px;
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 11px 20px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            color: white;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .dashboard {
+            background: #2563eb;
+        }
+
+        .detect {
+            background: #7c3aed;
+        }
+
+        .clear {
+            background: #dc2626;
+        }
+
+        .card {
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            overflow-x: auto;
+
+            box-shadow:
+                    0 15px 40px
+                    rgba(0, 0, 0, 0.25);
+        }
+
+        .empty {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            color: #6b7280;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 1200px;
+        }
+
+        th {
+            background: #1e3a8a;
+
+            color: white;
+
+            padding: 14px;
+
+            text-align: center;
+
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            text-align: center;
+
+            white-space: nowrap;
+
+            color: #374151;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .fraud {
+            color: #dc2626;
+
+            font-weight: bold;
+        }
+
+        .legitimate {
+            color: #16a34a;
+
+            font-weight: bold;
+        }
+
+        .risk-high {
+            color: #dc2626;
+
+            font-weight: bold;
+        }
+
+        .risk-medium {
+            color: #d97706;
+
+            font-weight: bold;
+        }
+
+        .risk-low {
+            color: #16a34a;
+
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            📊 Transaction History
+        </h1>
+
+        <p>
+            View all transactions analyzed
+            by the AI Fraud Detection System.
+        </p>
+
+
+        <div class="buttons">
+
+            <a
+                    href="{{ url_for('dashboard') }}"
+                    class="btn dashboard"
+            >
+                ← Dashboard
+            </a>
+
+
+            <a
+                    href="{{ url_for('fraud_detection') }}"
+                    class="btn detect"
+            >
+                🔍 Detect New Transaction
+            </a>
+
+
+            {% if history %}
+
+            <form
+                    action="{{ url_for('clear_history') }}"
+                    method="POST"
+                    style="display:inline;"
+            >
+
+                <button
+                        type="submit"
+                        class="btn clear"
+                        onclick="return confirm('Are you sure you want to clear all transaction history?');"
+                >
+                    🗑️ Clear History
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY CARD -->
+
+    <div class="card">
+
+
+        {% if history %}
+
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>#</th>
+
+                <th>Transaction Type</th>
+
+                <th>Amount</th>
+
+                <th>Old Balance</th>
+
+                <th>New Balance</th>
+
+                <th>Device Change</th>
+
+                <th>Location Change</th>
+
+                <th>Hour</th>
+
+                <th>Frequency</th>
+
+                <th>Avg Amount</th>
+
+                <th>Account Age</th>
+
+                <th>Failed Attempts</th>
+
+                <th>Previous Fraud</th>
+
+                <th>Result</th>
+
+                <th>Risk Score</th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for transaction in history %}
+
+            <tr>
+
+                <td>
+                    {{ loop.index }}
+                </td>
+
+
+                <td>
+                    {{ transaction.get("transaction_type", "N/A") }}
+                </td>
+
+
+                <td>
+                    ₹{{ "%.2f"|format(transaction.get("amount", 0)|float) }}
+                </td>
+
+
+                <td>
+                    ₹{{ "%.2f"|format(transaction.get("old_balance", 0)|float) }}
+                </td>
+
+
+                <td>
+                    ₹{{ "%.2f"|format(transaction.get("new_balance", 0)|float) }}
+                </td>
+
+
+                <td>
+                    {{ transaction.get("device_change", "N/A") }}
+                </td>
+
+
+                <td>
+                    {{ transaction.get("location_change", "N/A") }}
+                </td>
+
+
+                <td>
+                    {{ transaction.get("transaction_hour", "N/A") }}
+                </td>
+
+
+                <td>
+                    {{ transaction.get("transaction_frequency", "N/A") }}
+                </td>
+
+
+                <td>
+                    ₹{{ "%.2f"|format(transaction.get("avg_transaction_amount", 0)|float) }}
+                </td>
+
+
+                <td>
+                    {{ transaction.get("account_age_days", "N/A") }}
+                </td>
+
+
+                <td>
+                    {{ transaction.get("failed_attempts", "N/A") }}
+                </td>
+
+
+                <td>
+                    {{ transaction.get("previous_fraud_count", "N/A") }}
+                </td>
+
+
+                <td>
+
+                    {% if "Fraudulent" in transaction.get("result", "") %}
+
+                    <span class="fraud">
+                        🚨 Fraudulent
+                    </span>
+
+                    {% else %}
+
+                    <span class="legitimate">
+                        ✅ Legitimate
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    {% set risk = transaction.get("risk_score", 0)|float %}
+
+
+                    {% if risk >= 70 %}
+
+                    <span class="risk-high">
+                        {{ risk }}%
+                    </span>
+
+                    {% elif risk >= 40 %}
+
+                    <span class="risk-medium">
+                        {{ risk }}%
+                    </span>
+
+                    {% else %}
+
+                    <span class="risk-low">
+                        {{ risk }}%
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                📭
+            </div>
+
+            <h2>
+                No Transaction History
+            </h2>
+
+            <p style="margin-top:10px;">
+                अभी तक कोई transaction analyze नहीं किया गया है।
+            </p>
+
+            <br>
+
+            <a
+                    href="{{ url_for('fraud_detection') }}"
+                    class="btn detect"
+            >
+                🔍 Analyze First Transaction
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

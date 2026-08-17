@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>About - AI Cyber Fraud Detection</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px;
+
+            background: linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e3a8a,
+                    #312e81
+            );
+
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 850px;
+
+        }
+
+        .card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+            text-align: center;
+
+            box-shadow:
+                    0 20px 50px
+                    rgba(0, 0, 0, 0.30);
+
+        }
+
+        .icon {
+
+            font-size: 65px;
+
+            margin-bottom: 15px;
+
+        }
+
+        h1 {
+
+            color: #1e3a8a;
+
+            margin-bottom: 15px;
+
+            font-size: 32px;
+
+        }
+
+        .subtitle {
+
+            color: #6b7280;
+
+            font-size: 18px;
+
+            margin-bottom: 25px;
+
+        }
+
+        .description {
+
+            color: #374151;
+
+            line-height: 1.8;
+
+            margin-bottom: 25px;
+
+        }
+
+        .features {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+
+            margin-top: 25px;
+
+            text-align: left;
+
+        }
+
+        .feature {
+
+            padding: 18px;
+
+            background: #eff6ff;
+
+            border-radius: 12px;
+
+            color: #1e40af;
+
+            font-weight: bold;
+
+        }
+
+        .feature span {
+
+            margin-right: 8px;
+
+        }
+
+        .project-info {
+
+            margin-top: 25px;
+
+            padding: 20px;
+
+            background: #f8fafc;
+
+            border-radius: 12px;
+
+            text-align: left;
+
+        }
+
+        .project-info p {
+
+            margin: 8px 0;
+
+            color: #374151;
+
+        }
+
+        .back {
+
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 13px 28px;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+
+        }
+
+        .back:hover {
+
+            background: #1d4ed8;
+
+        }
+
+        @media (max-width: 650px) {
+
+            .features {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .card {
+
+                padding: 25px;
+
+            }
+
+            h1 {
+
+                font-size: 26px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+
+        <div class="icon">
+            🛡️
+        </div>
+
+
+        <h1>
+            AI Cyber Fraud Detection
+        </h1>
+
+
+        <p class="subtitle">
+            Artificial Intelligence Based
+            Cyber Fraud Detection System
+        </p>
+
+
+        <p class="description">
+
+            AI Cyber Fraud Detection is a
+            Machine Learning based system designed
+            to analyze transaction behavior and
+            identify potentially fraudulent
+            transactions.
+
+        </p>
+
+
+        <div class="features">
+
+
+            <div class="feature">
+                🤖 AI Fraud Detection
+            </div>
+
+
+            <div class="feature">
+                🔐 Secure Login
+            </div>
+
+
+            <div class="feature">
+                📊 Transaction Analysis
+            </div>
+
+
+            <div class="feature">
+                📜 Transaction History
+            </div>
+
+
+            <div class="feature">
+                ⚡ Real-Time Prediction
+            </div>
+
+
+            <div class="feature">
+                📈 Risk Score Analysis
+            </div>
+
+
+        </div>
+
+
+        <div class="project-info">
+
+            <p>
+                <strong>Project:</strong>
+                AI Cyber Fraud Detection
+            </p>
+
+            <p>
+                <strong>Technology:</strong>
+                Python, Flask, Machine Learning
+            </p>
+
+            <p>
+                <strong>Purpose:</strong>
+                Detect suspicious financial transactions
+            </p>
+
+            <p>
+                <strong>ML Features:</strong>
+                11 Transaction Features
+            </p>
+
+        </div>
+
+
+        <a
+                href="{{ url_for('dashboard') }}"
+                class="back"
+        >
+            ← Back to Dashboard
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
